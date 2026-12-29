@@ -1,0 +1,388 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A counterexample to the no-saturation conjecture for long-range Ising models},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\bc}{\beta_{\mathrm c}}
+\newcommand{\bs}{\beta_{\mathrm{sat}}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\avg}[1]{\left\langle#1\right\rangle}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks
+\title{A counterexample to the no-saturation conjecture\\for long-range Ising models}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aoun, Ott and Velenik proved Ornstein--Zernike asymptotics for the two-point function of ferromagnetic Ising models with infinite-range interactions above the critical temperature, under an assumption on the vectors dual to the direction considered, and conjectured that the assumption holds whenever the temperature lies beyond the saturation point of that direction. We show that it can fail. In every dimension $d\ge2$ we give interactions proportional to $e^{-\lambda|x|-\sqrt{|x|}}$, with $\lambda$ large, and an inverse temperature at which the inverse correlation length is linear on a two-dimensional cone of directions whose boundary contains a saturated direction. In every direction inside the cone the model is strictly beyond saturation, the only dual vector is saturated, and the two-point function, after removal of its exponential factor, decays faster than every power of the distance. In particular Ornstein--Zernike asymptotics fail there.
+\end{abstract}
+
+\noindent\textit{Keywords:} Ising model; long-range interactions; Ornstein--Zernike asymptotics; inverse correlation length; saturation.\\
+\textit{MSC 2020:} 82B20, 60K35.
+
+\section{Introduction}\label{s:intro}
+
+The Ornstein--Zernike theory predicts that above the critical temperature the two-point function of a lattice spin system decays like $\abs x^{-(d-1)/2}$ times an exponential. For interactions of infinite range but with exponential decay this can fail. Aoun, Ioffe, Ott and Velenik~\cite{AIOV} showed that the inverse correlation length may then coincide with the decay rate of the interaction itself over a whole interval of high temperatures, a phenomenon called saturation. Aoun, Ott and Velenik~\cite{AOV} proved Ornstein--Zernike asymptotics beyond the saturation point under an additional assumption on the dual vectors of the direction, which we recall in Section~\ref{s:setting}. They verified it in several cases, among them the coordinate directions of interactions with all the symmetries of the lattice, when the direction is not saturated, and stated as Conjecture~3.2 that it always holds beyond the saturation point. The behaviour below saturation is studied in~\cite{AOVPotts}.
+
+We show that the conjecture is false (Theorem~\ref{t:main} and Corollary~\ref{c:main}). The example has couplings proportional to $e^{-\lambda|x|-\sqrt{|x|}}$, where $\abs\cdot$ is the Euclidean norm and $\lambda$ is large. At a suitable temperature there is a direction $s$ which is saturated, and next to it a cone of directions on which the inverse correlation length is the linear function $x\mapsto\lambda s\cdot x$. In the inside of the cone there is no saturation, but the only dual vector $\lambda s$ is a dual vector of the interaction too. This is the configuration which Remark~3.1 of~\cite{AOV} describes and draws in its Figure~9 as the one that would violate the assumption. The unit ball of the inverse correlation length then has a flat piece (Figure~\ref{f:balls}), in contrast with finite range Ising models, whose inverse correlation length is analytic and strictly convex above the critical temperature~\cite{CIV}, and the Ornstein--Zernike form fails in the whole cone. The same happens at every temperature in a fixed interval, in a direction which depends on the temperature (Remark~\ref{r:interval}).
+
+The proof has three steps. First, the inverse of the matrix of two-point functions equals, up to the diagonal, minus the interaction to leading order, with an error which decays three times as fast as the exponential factor in the bound used to compute it (Lemma~\ref{l:inverse}). The reason is that every Taylor monomial of this error uses bonds which contain three edge disjoint paths between the two points; a maximum principle in a complex parameter turns this into the bound. Second, at the temperature where the exponentially tilted direct correlation has total mass one, the tilted two-point function is the renewal function of a random walk (Section~\ref{s:renewal}). Third, the mean step of this walk is not parallel to the tilt. The inverse correlation length is then linear on the cone spanned by the two, and inside the cone the renewal function is evaluated away from the drift of the walk (Section~\ref{s:proof}). The argument uses the Griffiths inequalities and the spin flip symmetry, and no expansion beyond the elementary Lemma~\ref{l:analytic}. The symbols are collected in the \hyperref[app:notation]{table of notation} at the end of the paper.
+
+\section{Setting and result}\label{s:setting}
+
+\leavevmode\hypertarget{def:model}{}\phantomsection\label{par:model}%
+Let $d\ge2$, let $\abs\cdot$ be the Euclidean norm on $\R^d$, let $\lambda>0$, and let
+\[
+J(x)=e^{-\lambda\abs x-\sqrt{\abs x}}\quad(x\in\Z^d\setminus\{0\}),\qquad J(0)=0.
+\]
+The Ising model in a finite box $\Lambda\subset\Z^d$ with free boundary condition gives the configuration $\sigma\in\{-1,1\}^\Lambda$ the weight $\exp\bigl(\beta\sum_{\{a,b\}\subset\Lambda}J(a-b)\sigma_a\sigma_b\bigr)$, where $\beta\ge0$ and the sum is over unordered pairs. By the Griffiths inequalities~\cite{FV} the correlations increase with $\Lambda$, and we put
+\[
+G_\beta(x)=\lim_{\Lambda\uparrow\Z^d}\avg{\sigma_0\sigma_x}_{\Lambda,\beta}.
+\]
+\leavevmode\hypertarget{def:crit}{}\phantomsection\label{par:crit}%
+Let $\bc$ be the supremum of the $\beta$ at which $G_\beta$ decays exponentially. For $0<\beta<\bc$ the limit
+\[
+\nu_\beta(x)=-\lim_{n\to\infty}\frac1n\log G_\beta([nx]),
+\]
+where $[nx]$ is a lattice point closest to $nx$, exists and defines a norm on $\R^d$, the inverse correlation length~\cite{AOV}. The decay rate of the interaction is here $\eta(x)=\lambda\abs x$.
+\leavevmode\hypertarget{def:dual}{}\phantomsection\label{par:dual}%
+Following~\cite{AOV}, let $W_\eta=\{t\in\R^d:\ t\cdot x\le\eta(x)\text{ for all }x\}$, the closed ball of radius $\lambda$, and let $T_x(\beta)$ be the set of vectors dual to $x$ with respect to $\nu_\beta$, that is, the $t$ with $t\cdot y\le\nu_\beta(y)$ for all $y$ and $t\cdot x=\nu_\beta(x)$. The \emph{no-saturation assumption} in the direction of $x$ says that $T_x(\beta)$ is not contained in the boundary $\partial W_\eta$. Finally
+\[
+\bs(x)=\inf\{\beta:\ \nu_\beta(x)<\eta(x)\}.
+\]
+Conjecture~3.2 of~\cite{AOV} states that the no-saturation assumption holds for every $\beta\in(\bs(x),\bc)$. The couplings in~\cite{AOV} are normalized to have sum one. Dividing $J$ by its sum only changes the unit of $\beta$, so the statements below apply to the normalized couplings after this change.
+
+\begin{theorem}\label{t:main}
+\leavevmode\hypertarget{def:main}{}\phantomsection\label{par:main}%
+Let $d\ge2$. For all large $\lambda$ there are $\beta_*\in(0,\bc)$, a unit vector $s$ and a vector $m$ in the plane of the first two coordinate vectors, linearly independent, such that the following holds with $t=\lambda s$, $C=\{as+bm:\ a,b>0\}$ and $\nu=\nu_{\beta_*}$.
+\begin{enumerate}
+\item The direction $s$ is saturated: $\nu(s)=\eta(s)=\lambda$.
+\item $\nu(x)=t\cdot x$ for every $x$ in the closure of $C$.
+\item For every $x\in C$ one has $\bs(x)<\beta_*<\bc$ and $T_x(\beta_*)=\{t\}\subset\partial W_\eta$.
+\item For every $w\in C$ and every $\kappa>0$, uniformly over $x\in\Z^d$ with $\abs{x-nw}\le\sqrt d$,
+\[
+G_{\beta_*}(x)=O\bigl(n^{-\kappa}e^{-\nu(x)}\bigr)\qquad(n\to\infty).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{c:main}
+\leavevmode\hypertarget{def:oz}{}\phantomsection\label{par:oz}%
+Conjecture~3.2 of~\cite{AOV} is false in every dimension $d\ge2$, and for the model above there is no asymptotic formula $G_{\beta_*}(nr)=(\Psi+o(1))n^{-(d-1)/2}e^{-n\nu(r)}$ with $\Psi>0$ for any integer vector $r\in C$, although $\bs(r)<\beta_*<\bc$.
+\end{corollary}
+
+The corollary follows from parts (3) and (4) of Theorem~\ref{t:main}, since $C$ contains integer vectors. For a coordinate vector which is not saturated the assumption is known to hold~\cite{AOV}; accordingly the cone $C$ does not contain $(1,0,\dots,0)$.
+
+Figure~\ref{f:balls} shows the two convex pictures of parts (2) and (3).
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\begin{scope}
+\draw[thin] (0,0) circle (2);
+\draw[very thick] (60:2) -- (21.8:2.55);
+\draw[very thick] (21.8:2.55) .. controls (2.89,0.65) and (-20:2.9) .. (-40:2.6);
+\draw[very thick] (60:2) .. controls (75:2.07) and (90:2.3) .. (105:2.3);
+\draw[very thick] (105:2.3) .. controls (150:2.3) and (170:2.35) .. (180:2.35) .. controls (210:2.35) and (240:2.45) .. (270:2.45) .. controls (290:2.45) and (305:2.5) .. (320:2.6);
+\draw[dashed] (60:2) -- ++(150:1.2);
+\fill (60:2) circle (2pt) node[above right] {$s/\lambda$};
+\fill (21.8:2.55) circle (2pt) node[right] {$m/\nu(m)$};
+\fill (0,0) circle (1.2pt);
+\draw[->] (0,0) -- (60:2);
+\draw[->] (0,0) -- (21.8:2.55);
+\node at (210:1.25) {$\eta\le1$};
+\node at (-52:2.85) {$\nu\le1$};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\draw[thin] (0,0) circle (2);
+\draw[very thick] (60:2) .. controls (0.65,1.93) and (110:1.6) .. (130:1.6);
+\draw[very thick] (60:2) .. controls (1.33,0.90) and (-10:1.55) .. (-40:1.55);
+\draw[very thick] (130:1.6) .. controls (160:1.6) and (165:1.6) .. (180:1.6) .. controls (210:1.6) and (240:1.55) .. (270:1.55) .. controls (290:1.55) and (305:1.55) .. (320:1.55);
+\fill (60:2) circle (2pt) node[above right] {$t=\lambda s$};
+\fill (0,0) circle (1.2pt);
+\node at (210:2.45) {$W_\eta$};
+\node at (-20:0.9) {$W_\nu$};
+\end{scope}
+\end{tikzpicture}
+\leavevmode\hypertarget{def:fig}{}\phantomsection\label{par:fig}%
+\caption{A schematic section by the plane of the first two coordinates, not to scale. Left: the unit ball of $\eta$ (thin circle) lies in the unit ball of $\nu=\nu_{\beta_*}$ (thick line), and the two touch at the saturated direction $s$. The boundary of the second contains the segment from $s/\lambda$ to $m/\nu(m)$, on the tangent line of the disc at $s/\lambda$. Right: the dual bodies. The body $W_\nu=\{t':t'\cdot x\le\nu(x)\}$ lies in the disc $W_\eta$ and has a corner at $t$ on the circle; its normal directions at the corner include the cone $C$.}
+\label{f:balls}
+\end{figure}
+
+\section{Correlations with complex couplings}\label{s:corr}
+
+\leavevmode\hypertarget{def:complex}{}\phantomsection\label{par:complex}%
+Let $\Lambda$ be a finite set and let $K=(K_e)$ be complex numbers indexed by the pairs $e=\{a,b\}$ of points of $\Lambda$; we also write $K_{ab}=K_{ba}$ and $K_{aa}=0$. Let
+\[
+\rho(K)=\max_{a}\sum_b\abs{K_{ab}},\qquad \mathcal D_\Lambda=\{K:\ \rho(K)<1/4\},\qquad \theta=\frac{\rho}{\cos^2\rho}
+\]
+with $\rho=\rho(K)$, or any upper bound for it which is at most $1/4$. Then $\theta<0.27$.
+
+\begin{lemma}\label{l:analytic}
+There are holomorphic functions $u_A$ on $\mathcal D_\Lambda$, $A\subset\Lambda$, equal for real $K$ to the Ising correlations $\avg{\prod_{a\in A}\sigma_a}$ with weight $\exp\sum_eK_e\sigma_e$, $\sigma_{\{a,b\}}=\sigma_a\sigma_b$. They vanish when $\abs A$ is odd, satisfy $\abs{u_A}\le1$, and for every $a\in\Lambda$
+\begin{equation}\label{e:row}
+\sum_{b\ne a}\abs{u_{\{a,b\}}}\le\frac{\theta}{1-\theta}<\frac12.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\leavevmode\hypertarget{def:callen}{}\phantomsection\label{par:callen}%
+Write $\sigma_B=\prod_{b\in B}\sigma_b$. For real $K$ and $o\in A$, conditioning on the other spins gives the identity of Callen~\cite{Callen}, $\avg{\sigma_A}=\avg{\sigma_{A\setminus\{o\}}\tanh h_o}$ with $h_o=\sum_bK_{ob}\sigma_b$. Expand $\tanh h_o=\sum_{B\subset\Lambda\setminus\{o\}}c_B\sigma_B$; only sets $B$ of odd size occur. The coefficients of the Taylor series of $\tanh$ are bounded in absolute value by those of $\tan$, so for $K\in\mathcal D_\Lambda$ the $c_B=c_B(o,K)$ are holomorphic and
+\[
+\sum_B\abs{c_B}\le\tan\rho,\qquad\sum_B\abs B\,\abs{c_B}\le\rho\tan'\rho=\theta,
+\]
+where $\rho=\rho(K)$. The identity becomes
+\begin{equation}\label{e:callen}
+u_A=\sum_Bc_B(o,K)\,u_{(A\setminus\{o\})\triangle B}.
+\end{equation}
+Choose one $o\in A$ for every nonempty $A$ and read \eqref{e:callen} as equations for the unknowns $u_A$, $A\ne\emptyset$, with $u_\emptyset=1$. Since $\tan\rho<1$, the right side is a contraction in the supremum norm which maps the unit ball into itself. Its unique fixed point is a uniform limit of holomorphic functions, so it is holomorphic with $\abs{u_A}\le1$, and for real $K$ it is the family of Ising correlations. Consequently \eqref{e:callen} holds for \emph{every} $o\in A$, and $u_A=0$ for $\abs A$ odd, first for real $K$ and then on $\mathcal D_\Lambda$.
+
+Let $\Phi=\max_{A\ne\emptyset}\abs A^{-1}\sum_{y\in\Lambda}\abs{u_{A\triangle\{y\}}}$. Fix $A$ and $o\in A$. The term $y=o$ is at most $1$. For $y\ne o$ apply \eqref{e:callen} to $A\triangle\{y\}$, which contains $o$:
+\[
+u_{A\triangle\{y\}}=\sum_Bc_B\,u_{E_B\triangle\{y\}},\qquad E_B=(A\setminus\{o\})\triangle B.
+\]
+The sum of $\abs{u_{E_B\triangle\{y\}}}$ over $y$ is at most $\Phi\abs{E_B}$ if $E_B$ is nonempty, and it is $0$ if $E_B$ is empty. Since $\abs{E_B}\le\abs A-1+\abs B$ and $\tan\rho\le\theta$,
+\[
+\sum_y\abs{u_{A\triangle\{y\}}}\le1+\Phi\bigl((\abs A-1)\tan\rho+\theta\bigr)\le1+\Phi\theta\abs A.
+\]
+Hence $\Phi\le1+\theta\Phi$, that is $\Phi\le1/(1-\theta)$. For $A=\{a\}$ the term $y=a$ of the sum is $u_\emptyset=1$, which gives \eqref{e:row}.
+\end{proof}
+
+\leavevmode\hypertarget{def:matrix}{}\phantomsection\label{par:matrix}%
+Let $\Gamma=\Gamma_\Lambda(K)$ be the matrix with entries $\Gamma_{aa}=1$ and $\Gamma_{ab}=u_{\{a,b\}}$, and write $\Gamma=1+N$. By \eqref{e:row} the maximum row sum $\lVert N\rVert$ of $\abs N$ is below $1/2$. So $\Gamma$ is invertible on $\mathcal D_\Lambda$, its inverse is holomorphic there,
+\begin{equation}\label{e:inv}
+\sum_{b\ne a}\abs{(\Gamma^{-1})_{ab}}\le\frac{\lVert N\rVert}{1-\lVert N\rVert}\le1,\qquad\abs{(\Gamma^{-1})_{aa}-1}\le\frac{\lVert N\rVert^2}{1-\lVert N\rVert},
+\end{equation}
+the second bound because $N$ vanishes on the diagonal.
+
+\section{The inverse of the two-point matrix}\label{s:inverse}
+
+The next lemma compares the inverse matrix with the couplings themselves. It is the only input about the Ising model needed for the renewal representation, apart from correlation inequalities.
+
+\begin{lemma}\label{l:inverse}
+\leavevmode\hypertarget{def:tanh}{}\phantomsection\label{par:tanh}%
+Let $\Lambda\subset\Z^d$ be finite, $J_{ab}\ge0$ couplings on its pairs, $\bar\beta\ge0$ and $\zeta_0>0$ with $\rho\bigl((\bar\beta J_{ab}e^{\zeta_0\abs{a-b}})\bigr)<1/4$. Then for $0\le\beta\le\bar\beta$ and distinct $x,y\in\Lambda$, with $\tau=\tanh(\beta J_{xy})$,
+\begin{equation}\label{e:main}
+\Bigl\lvert(\Gamma^{-1})_{xy}+\frac{\tau}{1-\tau^2}\Bigr\rvert\le2e^{-3\zeta_0\abs{x-y}},
+\end{equation}
+where $\Gamma=\Gamma_\Lambda(\beta J)$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\hypertarget{def:series}{}\phantomsection\label{par:series}%
+We expand in the couplings and sort the monomials by the graph of the pairs which occur in them. After the term of the single bond $\{x,y\}$ is taken out, only graphs with three edge disjoint paths from $x$ to $y$ remain. The function $(\Gamma^{-1})_{xy}$ is holomorphic on $\mathcal D_\Lambda$, a complete Reinhardt domain, so its Taylor series $\sum_\mu c_\mu K^\mu$, over multi-indices $\mu=(\mu_e)$ on the pairs, converges absolutely there. Let $S=\{e:\mu_e>0\}$. The coefficient $c_\mu$ does not change if we set $K_e=0$ for $e\notin S$. There are three cases.
+
+(a) \emph{The points $x,y$ are not connected in the graph $(\Lambda,S)$.} Then $\Gamma$ is block diagonal with $x,y$ in different blocks, and $c_\mu=0$.
+
+\leavevmode\hypertarget{def:cut}{}\phantomsection\label{par:cut}%
+(b) \emph{Some $e=\{a,b\}\in S$ separates $x$ from $y$, that is, they are not connected after its removal.} Label it so that $a$ lies in the component of $x$ and $b$ in that of $y$. Let $\Gamma_0$ be the two-point matrix with $K_e$ replaced by $0$, and $\tau_e=\tanh K_e$. For real $K$, writing $e^{K_e\sigma_a\sigma_b}=\cosh K_e\,(1+\tau_e\sigma_a\sigma_b)$ and using that the connected components of $(\Lambda,S\setminus\{e\})$ are then independent and symmetric under spin flip, one finds
+\[
+\Gamma=\Gamma_0+\tau_e\,\Gamma_0P\,\Gamma_0,\qquad P=1_a1_b^{\mathsf T}+1_b1_a^{\mathsf T},
+\]
+where $1_a$ is the coordinate vector at $a$. Since $(\Gamma_0)_{aa}=(\Gamma_0)_{bb}=1$ and $(\Gamma_0)_{ab}=0$, we have $P\Gamma_0P=Q$ and $P\Gamma_0Q=P$ with $Q=1_a1_a^{\mathsf T}+1_b1_b^{\mathsf T}$, and hence
+\[
+\Gamma^{-1}=\Gamma_0^{-1}-\frac{\tau_e}{1-\tau_e^2}P+\frac{\tau_e^2}{1-\tau_e^2}Q.
+\]
+Here $(\Gamma_0^{-1})_{xy}=0=Q_{xy}$. So $(\Gamma^{-1})_{xy}$ equals $-\tau_e/(1-\tau_e^2)$ if $e=\{x,y\}$ and vanishes otherwise. It depends on $K_e$ alone. Thus $c_\mu=0$ unless $S=\{e\}=\{\{x,y\}\}$, and the terms with $S=\{\{x,y\}\}$ add up to $-\tau_e/(1-\tau_e^2)$.
+
+(c) \emph{Otherwise} every set $X\ni x$ with $y\notin X$ is left by at least two pairs of $S$. Changing the sign of $K_e$ for all pairs $e$ with one point in $X$ and one outside multiplies $\Gamma_{ab}$ by $\chi_a\chi_b$, where $\chi=-1$ on $X$ and $1$ elsewhere: substitute $\sigma_a\mapsto\chi_a\sigma_a$. Hence it changes the sign of $(\Gamma^{-1})_{xy}$. So if $c_\mu\ne0$, the number of these pairs counted with multiplicities $\mu_e$ is odd, and therefore at least $3$. By Menger's theorem the multigraph with $\mu_e$ copies of every $e$ contains three edge disjoint paths from $x$ to $y$. Consequently
+\begin{equation}\label{e:length}
+\sum_e\mu_e\abs e\ge3\abs{x-y},\qquad\abs{\{a,b\}}=\abs{a-b}.
+\end{equation}
+
+\leavevmode\hypertarget{def:zeta}{}\phantomsection\label{par:zeta}%
+Now let $K_e(\zeta)=\beta J_ee^{\zeta\abs e}$ with $\operatorname{Re}\zeta\le\zeta_0$, so that $K(\zeta)\in\mathcal D_\Lambda$, and let $F(\zeta)$ be the function on the left of \eqref{e:main} without the modulus, with $K(\zeta)$ in place of $\beta J$. By (a)--(c), $H(\zeta)=F(\zeta)e^{-3\zeta\abs{x-y}}$ is the sum, over the $\mu$ of case (c), of
+\[
+c_\mu\,\Bigl(\prod_e(\beta J_e)^{\mu_e}\Bigr)e^{\zeta(\sum_e\mu_e\abs e-3\abs{x-y})}.
+\]
+All exponents of $e^\zeta$ are nonnegative by \eqref{e:length}, so the series converges absolutely and $H$ is bounded and holomorphic on the half-plane $\operatorname{Re}\zeta<\zeta_0$, continuous up to the line. By the maximum principle, $\abs{H(0)}\le\sup_{\operatorname{Re}\zeta=\zeta_0}\abs H$. On that line $\abs{F}\le2$ by \eqref{e:inv} and because $\abs{K_e(\zeta)}\le1/4$. This is \eqref{e:main}.
+\end{proof}
+
+\section{The renewal representation}\label{s:renewal}
+
+\leavevmode\hypertarget{def:constants}{}\phantomsection\label{par:constants}%
+From now on $J$ is the interaction of Section~\ref{s:setting},
+\[
+\beta_\infty=\Bigl(\sum_{j\ge1}e^{-\sqrt j-j/2}\Bigr)^{-1},\qquad \bar\beta=2\beta_\infty+1,\qquad\zeta_0=\tfrac23\lambda.
+\]
+Since $\bar\beta\sum_{x\ne0}J(x)e^{\zeta_0\abs x}\to0$ as $\lambda\to\infty$, for large $\lambda$ Lemma~\ref{l:analytic} and Lemma~\ref{l:inverse} apply in every box, even with $\beta$ complex and $\abs\beta\le\bar\beta+1$ in Lemma~\ref{l:analytic}, with a value of $\theta$ which tends to $0$.
+
+\leavevmode\hypertarget{def:direct}{}\phantomsection\label{par:direct}%
+The entries of $N=\Gamma_\Lambda(\beta J)-1$ are nonnegative and increase with $\Lambda$ to $G_\beta(a-b)$. Their row sums are uniformly small, so the Neumann series of $\Gamma_\Lambda^{-1}$ converges entrywise to that of the inverse of the convolution operator with kernel $G_\beta$. That inverse is a convolution operator, with a kernel which we write as $q_\beta$ at $0$ and $-\varphi_\beta(x)$ at $x\ne0$, and $\varphi_\beta(0)=0$. Then $q_\beta\to1$ and $\sum_x\abs{\varphi_\beta(x)}\to0$ as $\lambda\to\infty$, uniformly in $\beta\in[0,\bar\beta]$,
+\begin{equation}\label{e:renew}
+G_\beta=\frac1{q_\beta}\sum_{k\ge0}\Bigl(\frac{\varphi_\beta}{q_\beta}\Bigr)^{*k},
+\end{equation}
+where $*k$ is the $k$-fold convolution, and by Lemma~\ref{l:inverse}, with $\tau=\tanh(\beta J(x))$,
+\begin{equation}\label{e:phi}
+\Bigl\lvert\varphi_\beta(x)-\frac\tau{1-\tau^2}\Bigr\rvert\le2e^{-2\lambda\abs x}.
+\end{equation}
+By Vitali's theorem, $q_\beta$ and $\varphi_\beta(x)$ are continuous in $\beta$.
+
+\leavevmode\hypertarget{def:tilt}{}\phantomsection\label{par:tilt}%
+Let $\alpha=\lambda^{-1/2}$,
+\[
+s=(\cos\alpha,\sin\alpha,0,\dots,0),\quad s^\perp=(-\sin\alpha,\cos\alpha,0,\dots,0),\quad t=\lambda s,
+\]
+and let $p_\beta(x)=e^{t\cdot x}\varphi_\beta(x)/q_\beta$ and $M(\beta)=\sum_xp_\beta(x)$.
+
+\begin{lemma}\label{l:mass}
+As $\lambda\to\infty$, uniformly for $\beta\in[\beta_\infty/2,\bar\beta]$: the numbers $p_\beta(x)$, $x\ne0$, are positive and at most $c\,e^{-\sqrt{\abs x}}$ with $c$ independent of $\lambda$; $M(\beta)\to\beta/\beta_\infty$; and
+\[
+\sqrt\lambda\sum_x(s^\perp\cdot x)\,p_\beta(x)\to-\beta\sum_{j\ge1}je^{-\sqrt j-j/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\tau/(1-\tau^2)=\tfrac12\sinh(2\beta J(x))$ and $u\le\tfrac12\sinh 2u\le u+u^3$ for $0\le u\le1/4$, the bound \eqref{e:phi} gives
+\begin{equation}\label{e:err}
+\abs{\varphi_\beta(x)-\beta J(x)}\le(\bar\beta^3+2)e^{-2\lambda\abs x}\qquad(x\ne0).
+\end{equation}
+Also $\varphi_\beta(x)\ge\beta J(x)-2e^{-2\lambda\abs x}=J(x)\bigl(\beta-2e^{-\lambda\abs x+\sqrt{\abs x}}\bigr)>0$ for large $\lambda$. Since $t\cdot x\le\lambda\abs x$, the bound $c\,e^{-\sqrt{\abs x}}$ follows.
+
+\leavevmode\hypertarget{def:delta}{}\phantomsection\label{par:delta}%
+Let $\delta(x)=\abs x-s\cdot x\ge0$. Then $e^{t\cdot x}J(x)=e^{-\lambda\delta(x)-\sqrt{\abs x}}$. As $\lambda\to\infty$, $\lambda\delta(x)\to j/2$ if $x=(j,0,\dots,0)$ with $j\ge1$, and $\lambda\delta(x)\to\infty$ for every other $x\ne0$. The terms are dominated by $e^{-\sqrt{\abs x}}$, so $\sum_{x\ne0}e^{t\cdot x}J(x)\to1/\beta_\infty$, while the contribution of the error \eqref{e:err} is at most $(\bar\beta^3+2)\sum_{x\ne0}e^{-\lambda\abs x}\to0$. This gives the limit of $M$.
+
+For the last statement,
+\[
+(s^\perp\cdot x)^2\le\abs x^2-(s\cdot x)^2\le2\abs x\,\delta(x),
+\]
+so $\sqrt\lambda\,\abs{s^\perp\cdot x}\,e^{-\lambda\delta(x)}\le\sqrt{\abs x}\,\sqrt{2\lambda\delta(x)}\,e^{-\lambda\delta(x)}\le\sqrt{\abs x}$. This again gives domination. The terms with $x$ off the positive first axis tend to $0$, and for $x=(j,0,\dots,0)$ one has $\sqrt\lambda\,s^\perp\cdot x=-j\sqrt\lambda\sin\alpha\to-j$. The error \eqref{e:err} contributes at most $(\bar\beta^3+2)\sqrt\lambda\sum_{x\ne0}\abs x e^{-\lambda\abs x}\to0$.
+\end{proof}
+
+\leavevmode\hypertarget{def:walk}{}\phantomsection\label{par:walk}%
+The function $M$ is continuous by Lemma~\ref{l:mass} and dominated convergence, and $\bar\beta/\beta_\infty>1>1/2$. So for large $\lambda$ there is $\beta_*\in(\beta_\infty/2,\bar\beta)$ with $M(\beta_*)=1$, and $\beta_*\to\beta_\infty$. Let $p=p_{\beta_*}$. It is a probability on $\Z^d\setminus\{0\}$ with finite moments of all orders; let $m=\sum_xx\,p(x)$ be its mean. By reflection symmetry $m$ lies in the plane of the first two coordinates, and $s^\perp\cdot m<0$ by Lemma~\ref{l:mass}. Thus $s$ and $m$ are linearly independent. Moreover the second coordinate of $m$ is positive, since the reflection $x_2\mapsto-x_2$ preserves $\varphi_{\beta_*}$ and $t\cdot x$ is larger on the side $x_2>0$. So the direction of $m$ lies strictly between those of the first coordinate vector and of $s$. This fixes $s$, $m$ and $\beta_*$ in Theorem~\ref{t:main}.
+
+\section{Proof of Theorem~\ref{t:main}}\label{s:proof}
+
+\emph{Subcriticality.} For $\beta\in[0,\bar\beta]$ we have $\sum_xe^{\abs x}\abs{\varphi_\beta(x)}\to0$ as $\lambda\to\infty$ by \eqref{e:err} and \eqref{e:phi}. With \eqref{e:renew} this gives $\sum_xe^{\abs x}G_\beta(x)<\infty$. Hence $\bc\ge\bar\beta>\beta_*$ for large $\lambda$.
+
+\leavevmode\hypertarget{def:renewalsum}{}\phantomsection\label{par:renewalsum}%
+\emph{Part (1) and a lower bound.} Let $S_k$ be the sum of $k$ independent steps with law $p$ and $U(x)=\sum_{k\ge0}\Prob(S_k=x)$. Multiplying \eqref{e:renew} by $e^{t\cdot x}$ gives
+\begin{equation}\label{e:U}
+e^{t\cdot x}G_{\beta_*}(x)=U(x)/q_{\beta_*}.
+\end{equation}
+The walk has nonzero drift and all moments, so $U(0)<\infty$, and $U(x)\le U(0)$ by the strong Markov property. Therefore $\nu(y)\ge t\cdot y$ for all $y$. On the other hand, by the Griffiths inequalities $G_{\beta_*}(x)\ge\tanh(\beta_*J(x))$, the correlation of the single bond, so $\nu(y)\le\lambda\abs y$. Hence $\nu(s)=\lambda$.
+
+\leavevmode\hypertarget{def:lln}{}\phantomsection\label{par:lln}%
+\emph{Part (2).} Let $\varepsilon>0$. By the law of large numbers $\Prob(\abs{S_n-nm}\le\varepsilon n)\ge1/2$ for large $n$, so there is $x_n$ with $\abs{x_n-nm}\le\varepsilon n$ and $\Prob(S_n=x_n)\ge c_\varepsilon n^{-d}$. Let $y_n$ be a lattice point closest to $nm$. By the second Griffiths inequality and \eqref{e:U},
+\[
+G_{\beta_*}(y_n)\ge G_{\beta_*}(x_n)\,G_{\beta_*}(y_n-x_n)\ge\frac{c_\varepsilon n^{-d}}{q_{\beta_*}}e^{-t\cdot x_n}\,G_{\beta_*}(y_n-x_n),
+\]
+and $G_{\beta_*}(y_n-x_n)\ge e^{-\lambda\varepsilon n-o(n)}$ by the bound on a single bond. Since $t\cdot x_n\le nt\cdot m+\lambda\varepsilon n$, we get $\nu(m)\le t\cdot m+2\lambda\varepsilon$. So $\nu(m)=t\cdot m$. As $\nu$ is a norm, for $a,b\ge0$
+\[
+\nu(as+bm)\le a\nu(s)+b\nu(m)=t\cdot(as+bm)\le\nu(as+bm).
+\]
+
+\emph{Part (3).} Let $x=as+bm\in C$ and $t'\in T_x(\beta_*)$. Then $a\,t'\cdot s+b\,t'\cdot m=a\nu(s)+b\nu(m)$ with $t'\cdot s\le\nu(s)$ and $t'\cdot m\le\nu(m)$, so $t'\cdot s=\nu(s)=\lambda$. Also $\abs{t'}\le\lambda$ because $\nu\le\eta$. Hence $t'=\lambda s=t$, a point of $\partial W_\eta$. Next, $\nu(x)=\lambda s\cdot x<\lambda\abs x$ since $x$ is not parallel to $s$. It remains to see that this inequality persists for some $\beta<\beta_*$. For an integer vector $r$ the second Griffiths inequality gives $\nu_\beta(r)=\inf_{n\ge1}-\frac1n\log G_\beta(nr)$. Each $G_\beta(nr)$ is a supremum of continuous functions of $\beta$, so $\beta\mapsto\nu_\beta(r)$ is upper semicontinuous. Write $x=c_1r_1+c_2r_2$ with $c_i>0$ and $r_i\in C$ rational, which is possible since $C$ is open in its plane. Then
+\[
+\limsup_{\beta\to\beta_*}\nu_\beta(x)\le c_1\nu(r_1)+c_2\nu(r_2)=t\cdot x<\lambda\abs x,
+\]
+and therefore $\bs(x)<\beta_*$.
+
+\leavevmode\hypertarget{def:decay}{}\phantomsection\label{par:decay}%
+\emph{Part (4).} Let $w\in C$ and $\abs{x-nw}\le\sqrt d$. Since $w$ has positive distance from the ray spanned by $m$, there is $c>0$ with $\abs{x-km}\ge c(n+k)$ for all $k\ge0$ and large $n$. The centred moments satisfy $\E\abs{S_k-km}^{2\ell}\le c_\ell k^\ell$ for every integer $\ell\ge2$. By Markov's inequality
+\[
+\Prob(S_k=x)\le\Prob\bigl(\abs{S_k-km}\ge c(n+k)\bigr)\le\frac{c_\ell k^\ell}{(c(n+k))^{2\ell}},
+\]
+and summing over $k\ge1$ gives $U(x)=O(n^{1-\ell})$. Finally $\nu(x)=nt\cdot w+O(1)=t\cdot x+O(1)$, so \eqref{e:U} gives the claim.\qed
+
+\begin{remark}\label{r:interval}
+\leavevmode\hypertarget{def:interval}{}\phantomsection\label{par:interval}%
+The angle $\lambda^{-1/2}$ is one of many. Let $\alpha=\gamma\lambda^{-1/2}$ with $0<\gamma_1\le\gamma\le\gamma_2$ and put $\beta_\infty(\gamma)=\bigl(\sum_{j\ge1}e^{-\sqrt j-\gamma^2j/2}\bigr)^{-1}$, an increasing function of $\gamma$. With $\bar\beta$ larger than $\beta_\infty(\gamma_2)+1$, the proof of Lemma~\ref{l:mass} gives $M(\beta)\to\beta/\beta_\infty(\gamma)$ and $\sqrt\lambda\,s^\perp\cdot\sum_xx\,p_\beta(x)\to-\gamma\beta\sum_jje^{-\sqrt j-\gamma^2j/2}$, uniformly in $\gamma\in[\gamma_1,\gamma_2]$. Fix $\beta$ with $\beta_\infty(\gamma_1)<\beta<\beta_\infty(\gamma_2)$. For large $\lambda$ the number $M(\beta)-1$ is positive at $\gamma=\gamma_1$ and negative at $\gamma=\gamma_2$, and it is continuous in $\gamma$, so it vanishes for some $\gamma$. The proof above then applies with $\beta_*=\beta$. Thus, for $\lambda$ large, the conclusions of Theorem~\ref{t:main} hold at every temperature of any fixed closed interval inside $(\beta_\infty(\gamma_1),\beta_\infty(\gamma_2))$, for a direction $s$ which depends on the temperature.
+\end{remark}
+
+\begin{remark}
+\leavevmode\hypertarget{def:prefactor}{}\phantomsection\label{par:prefactor}%
+The interaction has the form $\psi(x)e^{-\lambda|x|}$ with $\psi(x)=e^{-\sqrt{|x|}}$ subexponential and summable along every ray. The summability matters: if $\psi$ is not summable along rays, the assumption is known to hold~\cite{AOV}.
+\end{remark}
+
+\section*{Open problems}\label{s:open}
+
+\begin{enumerate}
+\item Does the assumption fail for some interaction with $\lambda$ of order one? The proof takes $\lambda$ large so that the couplings, even after multiplication by $e^{2\lambda\abs x/3}$, have small row sums; without that there is no control of the inverse matrix in Lemma~\ref{l:inverse}.
+\item For which subexponential prefactors $\psi$ does it fail? For $\psi(x)=(1+\abs x)^{-(d+2)/2}$ the exponentially tilted couplings are still summable, but the step law of Section~\ref{s:renewal} has no finite mean, and the law of large numbers used for part (2) of Theorem~\ref{t:main} is lost.
+\item What is the decay of $G_{\beta_*}(nw)e^{n\nu(w)}$ for $w\in C$? The moment bounds in the proof of part (4) only show that it is faster than every power. The natural guess is that one long step of the walk dominates, which would need a precise local estimate for a heavy-tailed renewal in a direction away from its drift.
+\item Does the assumption fail for Potts models with three or more states? The identity of Lemma~\ref{l:analytic} and the parity argument in case (c) of Lemma~\ref{l:inverse} use the spin flip symmetry of the Ising model; three edge disjoint paths are no longer forced without it.
+\item Is there a replacement for the Ornstein--Zernike formula in the cone $C$? The method of~\cite{AOV} requires a dual vector in the interior of $W_\eta$, and here the only one is on the boundary.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source files and the compiled paper are at \url{https://github.com/yspennstate/ising-no-saturation-counterexample}. The Math Brain research memory used in the work is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs use no computer code and no numerical data.
+\end{sloppypar}
+
+\section*{Funding}
+Y.~Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the question, asked for the work and directed it. An OpenAI Codex agent (GPT-6) proposed the counterexample in the plane and proved it along the lines followed here, with a bound for the inverse two-point matrix by a cut and parity argument, the renewal representation with a drift in a direction other than that of the tilt, the tilt at angle $\lambda^{-1/2}$, and the persistence of the failure on an interval of temperatures. A Claude Sonnet 5.6 (Anthropic) agent checked the main steps of that proof, apart from the inverse matrix bound, and searched the literature. A second Claude Sonnet 5.6 agent wrote the statements and proofs in the form given here, in every dimension $d\ge2$, stated that persistence as Remark~\ref{r:interval}, added the open problems, and wrote the paper. A third Claude Sonnet 5.6 agent, separate from the writer, checked the final text. No numerical computation, computer algebra or formal proof system enters any proof. While testing the argument, the Codex agent made numerical checks of particular cases, and the first Claude agent checked one cancellation on a triangle.
+
+The saturation phenomenon is due to Aoun, Ioffe, Ott and Velenik~\cite{AIOV}; the assumption, the conjecture and the description of the geometry that would violate it are due to Aoun, Ott and Velenik~\cite{AOV}. The correlation identity is Callen's~\cite{Callen} and the inequalities used are Griffiths' and Kelly and Sherman's~\cite{FV}. The disproof of the conjecture is, to our knowledge, new. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{9}
+\bibitem{AIOV} Y.~Aoun, D.~Ioffe, S.~Ott and Y.~Velenik, Non-analyticity of the correlation length in systems with exponentially decaying interactions, \emph{Comm. Math. Phys.} 386 (2021), 433--467. \href{https://arxiv.org/abs/2011.09802}{arXiv:2011.09802}.
+\bibitem{AOV} Y.~Aoun, S.~Ott and Y.~Velenik, Ornstein--Zernike behavior for Ising models with infinite-range interactions, \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} 60 (2024), 167--207. \href{https://arxiv.org/abs/2112.13057}{arXiv:2112.13057}.
+\bibitem{AOVPotts} Y.~Aoun, S.~Ott and Y.~Velenik, On the two-point function of the Potts model in the saturation regime, \emph{Comm. Math. Phys.} 399 (2023), 1103--1138. \href{https://arxiv.org/abs/2207.02193}{arXiv:2207.02193}.
+\bibitem{Callen} H.~B.~Callen, A note on Green functions and the Ising model, \emph{Phys. Lett.} 4 (1963), 161.
+\bibitem{CIV} M.~Campanino, D.~Ioffe and Y.~Velenik, Ornstein--Zernike theory for the finite range Ising models above $T_c$, \emph{Probab. Theory Related Fields} 125 (2003), 305--349. \href{https://arxiv.org/abs/math/0111274}{arXiv:math/0111274}.
+\bibitem{FV} S.~Friedli and Y.~Velenik, \emph{Statistical Mechanics of Lattice Systems: A Concrete Mathematical Introduction}, Cambridge University Press, 2017.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$d$, $\abs x$, $\lambda$ & dimension; Euclidean norm; exponential decay rate of the couplings & \hyperref[s:setting]{\S\ref*{s:setting}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\
+$J(x)$, $\Lambda$, $\beta$, $G_\beta(x)$, $\avg{\cdot}$ & couplings; finite box; inverse temperature; two-point function; Gibbs average & \hyperref[s:setting]{\S\ref*{s:setting}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\
+$\bc$, $\nu_\beta$, $\eta$, $[nx]$ & critical inverse temperature; inverse correlation length; decay rate of the couplings; closest lattice point & \hyperref[s:setting]{\S\ref*{s:setting}} & \hyperref[par:crit]{p.~\pageref*{par:crit}}\\
+$W_\eta$, $T_x(\beta)$, $\bs(x)$ & dual body of $\eta$; vectors dual to $x$ for $\nu_\beta$; saturation point & \hyperref[s:setting]{\S\ref*{s:setting}} & \hyperref[par:dual]{p.~\pageref*{par:dual}}\\
+$e$, $K_e$, $K_{ab}$, $\rho(K)$, $\mathcal D_\Lambda$, $\theta$ & pair of points; complex coupling; maximal row sum; domain; $\rho/\cos^2\rho$ & \hyperref[s:corr]{\S\ref*{s:corr}} & \hyperref[par:complex]{p.~\pageref*{par:complex}}\\
+$\Gamma$, $N$, $\lVert N\rVert$ & matrix of two-point functions, its off-diagonal part, maximal row sum & \hyperref[s:corr]{\S\ref*{s:corr}} & \hyperref[par:matrix]{p.~\pageref*{par:matrix}}\\
+$\mu$, $c_\mu$, $S$, $X$, $\chi_a$ & multi-index on the pairs, Taylor coefficient, support of $\mu$, a set containing $x$, its sign pattern & \hyperref[s:inverse]{\S\ref*{s:inverse}} & \hyperref[par:series]{p.~\pageref*{par:series}}\\
+$\zeta$, $\zeta_0$, $F$, $H$ & complex parameter, its largest real part, the difference in \eqref{e:main} and its rescaling & \hyperref[s:inverse]{\S\ref*{s:inverse}} & \hyperref[par:zeta]{p.~\pageref*{par:zeta}}\\
+$\beta_\infty$, $\bar\beta$ & limit of $\beta_*$; upper bound for $\beta$ & \hyperref[s:renewal]{\S\ref*{s:renewal}} & \hyperref[par:constants]{p.~\pageref*{par:constants}}\\
+$\varphi_\beta$, $q_\beta$ & direct correlation function and diagonal term of the inverse & \hyperref[s:renewal]{\S\ref*{s:renewal}} & \hyperref[par:direct]{p.~\pageref*{par:direct}}\\
+$\alpha$, $s$, $s^\perp$, $t$, $p_\beta$, $M(\beta)$ & angle, tilted direction, its normal, $\lambda s$, tilted direct correlation, its mass & \hyperref[s:renewal]{\S\ref*{s:renewal}} & \hyperref[par:tilt]{p.~\pageref*{par:tilt}}\\
+$\beta_*$, $p$, $m$ & inverse temperature of mass one, step law, mean step & \hyperref[s:renewal]{\S\ref*{s:renewal}} & \hyperref[par:walk]{p.~\pageref*{par:walk}}\\
+$t=\lambda s$, $C$, $\nu=\nu_{\beta_*}$, $a$, $b$ (in $as+bm$) & vector dual to the whole cone; the cone; the norm at $\beta_*$; nonnegative coefficients & \hyperref[s:setting]{\S\ref*{s:setting}} & \hyperref[par:main]{p.~\pageref*{par:main}}\\
+$\sigma_a$, $\sigma_B$, $u_A$, $A$, $B$, $o$ & spins, their product over a set, correlation of the sites in $A$, a chosen site of $A$ & \hyperref[s:corr]{\S\ref*{s:corr}} & \hyperref[par:callen]{p.~\pageref*{par:callen}}\\
+$h_o$, $c_B$, $E_B$, $\Phi$ & local field at $o$, coefficients of $\tanh h_o$, a symmetric difference, the weighted maximum of the sums of $\abs{u}$ & \hyperref[s:corr]{\S\ref*{s:corr}} & \hyperref[par:callen]{p.~\pageref*{par:callen}}\\
+$\tau$ & hyperbolic tangent of $\beta J_{xy}$ & \hyperref[s:inverse]{\S\ref*{s:inverse}} & \hyperref[par:tanh]{p.~\pageref*{par:tanh}}\\
+$\tau_e$, $\Gamma_0$, $1_a$, $P$, $Q$ & $\tanh K_e$ for a separating pair; the matrix without that pair; coordinate vectors, the matrices built from them and the transpose $\mathsf T$ & \hyperref[s:inverse]{\S\ref*{s:inverse}} & \hyperref[par:cut]{p.~\pageref*{par:cut}}\\
+$\delta(x)$ & excess of $\abs x$ over $s\cdot x$ & \hyperref[s:renewal]{\S\ref*{s:renewal}} & \hyperref[par:delta]{p.~\pageref*{par:delta}}\\
+$S_k$, $U$ & sum of $k$ steps with law $p$; its renewal function & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:renewalsum]{p.~\pageref*{par:renewalsum}}\\
+$\varepsilon$, $x_n$, $y_n$ & accuracy and the two lattice points in the law of large numbers step & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:lln]{p.~\pageref*{par:lln}}\\
+$w$, $\kappa$, $\ell$, $c_\ell$ & direction in the cone, power in the decay bound, order of the moment and its constant & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:decay]{p.~\pageref*{par:decay}}\\
+$\gamma$, $\beta_\infty(\gamma)$ & parameter of the angle $\gamma\lambda^{-1/2}$ and the matching limit temperature & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:interval]{p.~\pageref*{par:interval}}\\
+$\Z^d$, $\R^d$, $\sigma$, $\sigma_b$ & integer lattice, Euclidean space, spin configuration and single spin & \hyperref[s:setting]{\S\ref*{s:setting}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\
+$W_\nu$, $t'$ & dual body of the norm at $\beta_*$ and its variable & \hyperref[s:setting]{\S\ref*{s:setting}} & \hyperref[par:fig]{p.~\pageref*{par:fig}}\\
+$o(1)$, $r$, $\Psi$, $n$ & a term tending to zero as $n\to\infty$; lattice direction; prefactor in the Ornstein--Zernike formula; large integer & \hyperref[s:setting]{\S\ref*{s:setting}} & \hyperref[par:oz]{p.~\pageref*{par:oz}}\\
+$\Prob$ & probability for the renewal walk & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:renewalsum]{p.~\pageref*{par:renewalsum}}\\
+$\E$ & expectation for the renewal walk & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:decay]{p.~\pageref*{par:decay}}\\
+$c$, $c_1$, $c_2$, $r_1$, $r_2$, $r_i$, $i$, $j$, $k$, $x_2$, $O(\cdot)$ & order symbol, positive constants, coefficients and directions, indices and the second coordinate, each local to its formula & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:decay]{p.~\pageref*{par:decay}}\\
+$\psi$ & subexponential prefactor of the couplings & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:prefactor]{p.~\pageref*{par:prefactor}}\\
+\end{longtable}\clearpage\endgroup
+\end{document}
